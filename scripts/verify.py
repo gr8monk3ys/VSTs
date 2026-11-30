@@ -6,7 +6,9 @@
     uv run python scripts/verify.py test     # one "Test Script" matrix leg
 
 Non-gating CI steps (upstream drift check, URL reachability) are not here:
-they report on third-party state, not on this repo.
+they report on third-party state, not on this repo. The one network check CI
+gates on needs a PR's base, so run it by hand:
+python scripts/validate_urls.py --changed-since origin/main
 """
 
 from __future__ import annotations

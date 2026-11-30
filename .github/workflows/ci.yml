@@ -37,6 +37,16 @@ jobs:
       - name: Verify (lint)
         run: uv run --frozen python scripts/verify.py lint
 
+      # Gating, unlike the full check in `check-urls`: a PR answers for the
+      # URLs it pins, not for the ones already on the base branch.
+      - name: Check URLs this PR adds or changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --depth=1 origin "$BASE_SHA"
+          uv run --frozen python scripts/validate_urls.py --changed-since "$BASE_SHA"
+
   test-script:
     name: Test Script (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

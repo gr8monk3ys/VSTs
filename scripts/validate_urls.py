@@ -5,8 +5,13 @@ HEAD-requests each pinned URL. 403/405 responses count as reachable (some
 vendors reject HEAD but serve GET). Used by the scheduled CI job; run
 locally with:  python scripts/validate_urls.py
 
-Exit status is 1 when any URL is dead so a local run is loud. In CI the
-step is `continue-on-error` because this checks third-party uptime, not
+With `--changed-since REF` only the URLs that are new or different compared
+with REF's plugins.json are checked. CI gates on that run: a PR may not pin a
+URL that does not answer. The result holds only for the moment of the run,
+since a rolling upstream tag can replace its assets afterwards.
+
+Exit status is 1 when any URL is dead so a local run is loud. The check of
+every URL is `continue-on-error` in CI because this checks third-party uptime, not
 this repo's code: rolling upstream tags (e.g. baconpaul/airwin2rack
 `DAWPlugin`) replace their assets on every build, and a vendor outage
 should not block unrelated merges. Failures are surfaced as workflow
@@ -16,8 +21,10 @@ job that actually re-pins drifted URLs.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -49,22 +56,44 @@ def check_url(name: str, platform: str, url: str) -> str | None:
         return f"{name} ({platform}): {e.reason}"
 
 
-def main() -> int:
-    data = json.loads((REPO / "plugins.json").read_text(encoding="utf-8"))
-
-    checked = 0
-    failures: list[str] = []
+def pinned_urls(data: dict) -> list[tuple[str, str, str]]:
+    """Every (plugin name, platform, URL) the manifest pins."""
+    pins: list[tuple[str, str, str]] = []
     for category in data.get("plugins", {}).values():
         for plugin in category:
             name = plugin.get("name", "Unknown")
             for platform, entry in plugin.get("urls", {}).items():
                 url = entry.get("url") if isinstance(entry, dict) else entry
-                if not url:
-                    continue
-                checked += 1
-                error = check_url(name, platform, url)
-                if error:
-                    failures.append(error)
+                if url:
+                    pins.append((name, platform, url))
+    return pins
+
+
+def manifest_at(ref: str) -> dict:
+    return json.loads(
+        subprocess.check_output(
+            ["git", "show", f"{ref}:plugins.json"], cwd=REPO, encoding="utf-8"
+        )
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check pinned download URLs.")
+    parser.add_argument(
+        "--changed-since",
+        metavar="REF",
+        help="check only URLs that REF's plugins.json does not already pin",
+    )
+    args = parser.parse_args(argv)
+
+    data = json.loads((REPO / "plugins.json").read_text(encoding="utf-8"))
+    pins = pinned_urls(data)
+    if args.changed_since:
+        known = {url for _, _, url in pinned_urls(manifest_at(args.changed_since))}
+        pins = [pin for pin in pins if pin[2] not in known]
+
+    failures = [error for pin in pins if (error := check_url(*pin))]
+    checked = len(pins)
 
     print(f"\n{checked} URLs checked, {len(failures)} failed")
     if failures:
@@ -72,6 +101,11 @@ def main() -> int:
         for failure in failures:
             print(f"  - {failure}")
         report_to_actions(checked, failures)
+        if args.changed_since:
+            print(
+                "Re-pin the failed URLs to live files: "
+                "python scripts/download-plugins.py --check-updates --apply"
+            )
         return 1
     return 0
 
