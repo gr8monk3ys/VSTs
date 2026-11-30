@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-11-23",
+    "updated": "2026-11-30",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -55,25 +55,25 @@
         "update_strategy": "github:asb2m10/dexed",
         "urls": {
           "macos": {
-            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.0/Dexed-1.1.0-macOS.dmg",
-            "filename": "Dexed-1.1.0-macOS.dmg",
-            "sha256": "f95b5d4a8985af444094fd3d76c5f4c86795f56169b9b9a1f4d620bb54c300ce",
+            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.1/Dexed-1.1.1-macOS.dmg",
+            "filename": "Dexed-1.1.1-macOS.dmg",
+            "sha256": "be28c12705cf01ca19a5785356237d6fcf140dd64cb691dc194bd5f83ff42f89",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.0/Dexed-1.1.0-win.exe",
-            "filename": "Dexed-1.1.0-win.exe",
-            "sha256": "a5ebac7578f45ccf691cd5887b0af0c7206bdc763e85d479795c2c1866f54d5f",
+            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.1/Dexed-1.1.1-win.exe",
+            "filename": "Dexed-1.1.1-win.exe",
+            "sha256": "e045a4fe415b6b60d096550025e06792ee932b34b9e08c8021625afb25a70a1f",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.0/Dexed-1.1.0-lnx.zip",
-            "filename": "Dexed-1.1.0-lnx.zip",
-            "sha256": "3a1a01511e3428f432cc91c7bf5267d72bfcb68aded4f084d4f9d002dcc42da6",
+            "url": "https://github.com/asb2m10/dexed/releases/download/v1.1.1/Dexed-1.1.1-lnx.zip",
+            "filename": "Dexed-1.1.1-lnx.zip",
+            "sha256": "54127bb66a88e5dff23001d2c4141b47da233f71290b02be070e3f7326cb7ba6",
             "hash_source": "self"
           }
         },
-        "version": "1.1.0",
+        "version": "1.1.1",
         "formats": [
           "VST3",
           "AU",
@@ -397,25 +397,25 @@
         "update_strategy": "github:midilab/jc303",
         "urls": {
           "macos": {
-            "url": "https://github.com/midilab/jc303/releases/download/v0.14.0/jc303-0.14.0-macos_universal-plugins.zip",
-            "filename": "jc303-0.14.0-macos_universal-plugins.zip",
-            "sha256": "dfdc9b7deb674d472dc8663ec03a8ea177bf5d752beac4058cd0ea309bd48107",
+            "url": "https://github.com/midilab/jc303/releases/download/v0.14.1/jc303-0.14.1-macos_universal-plugins.zip",
+            "filename": "jc303-0.14.1-macos_universal-plugins.zip",
+            "sha256": "04c9430614515ed608c3c4da017acf9186844396248764918ebedcaf9f107e6d",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/midilab/jc303/releases/download/v0.14.0/jc303-0.14.0-windows_x64-plugins.zip",
-            "filename": "jc303-0.14.0-windows_x64-plugins.zip",
-            "sha256": "499c1bec494d9116999a52c13ae59ff503bdff32438e8ef4af5fce6408e08057",
+            "url": "https://github.com/midilab/jc303/releases/download/v0.14.1/jc303-0.14.1-windows_x64-plugins.zip",
+            "filename": "jc303-0.14.1-windows_x64-plugins.zip",
+            "sha256": "0ce97c9b099b8d5cb9e16a7f04e8d8014c55e0b7793b66b9b6b9396eb1bacfb7",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/midilab/jc303/releases/download/v0.14.0/jc303-0.14.0-linux_x64-plugins.zip",
-            "filename": "jc303-0.14.0-linux_x64-plugins.zip",
-            "sha256": "378200f8ddda266873c9795feb6ee857fbae000a3b3537a7b42933dd277b370c",
+            "url": "https://github.com/midilab/jc303/releases/download/v0.14.1/jc303-0.14.1-linux_x64-plugins.zip",
+            "filename": "jc303-0.14.1-linux_x64-plugins.zip",
+            "sha256": "9c85a7df9389f9ad5ea3f52cda980fa93aa4fefcf1b61f2ee6f0f5660f1deff8",
             "hash_source": "self"
           }
         },
-        "version": "0.14.0",
+        "version": "0.14.1",
         "formats": [
           "VST3",
           "AU",
@@ -602,21 +602,21 @@
         "update_strategy": "github:baconpaul/airwin2rack@DAWPlugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-11-22-91b3343.dmg",
-            "filename": "airwindows-consolidated-macOS-2026-11-22-91b3343.dmg",
-            "sha256": "08d826a8967f4e4635bec48c361c5889ebda7e0af2d747b26de4ad6c8d9e204d",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-11-28-317df39.dmg",
+            "filename": "airwindows-consolidated-macOS-2026-11-28-317df39.dmg",
+            "sha256": "5b8ac7bc3e5508f5705ec243e3e50549a0dfbcf4f046ffe60d765f604c52ab8e",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-22-91b3343-Windows-64bit-setup.exe",
-            "filename": "AirwindowsConsolidated-2026-11-22-91b3343-Windows-64bit-setup.exe",
-            "sha256": "d8155fe2bd8b3868f3ba530dfd1c0bd246646851e4c7637dff7e396013d4c871",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-28-317df39-Windows-64bit-setup.exe",
+            "filename": "AirwindowsConsolidated-2026-11-28-317df39-Windows-64bit-setup.exe",
+            "sha256": "46f6adfb6c1b88daf30c1ef44918ebdc75a9db22b29b3220ce2cc8a540e84bc1",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-22-91b3343-Linux.zip",
-            "filename": "AirwindowsConsolidated-2026-11-22-91b3343-Linux.zip",
-            "sha256": "615c50590cfcc3196b9417ae0f584b771a040088158ac3220b80b7fb75e46410",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-28-317df39-Linux.zip",
+            "filename": "AirwindowsConsolidated-2026-11-28-317df39-Linux.zip",
+            "sha256": "a8571d0fea8f993dc5647c99120cf86486c4bc3d94517902840a0c37b3817822",
             "hash_source": "self"
           }
         },
