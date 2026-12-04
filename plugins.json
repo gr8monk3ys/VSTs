@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-11-30",
+    "updated": "2026-12-03",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -426,6 +426,43 @@
         "open_source": true,
         "github": "https://github.com/midilab/jc303",
         "note": "Portable zips (no installer) with one folder per format plus a standalone app; AU is macOS-only. macOS builds need the quarantine flag cleared (the upstream README gives the xattr command)."
+      },
+      {
+        "name": "ChowKick",
+        "description": "Kick drum synth from creative modelling of old drum-machine circuits - MIDI-triggered pulse shaper into a tunable resonant filter with nonlinear modes",
+        "update_strategy": "github:Chowdhury-DSP/ChowKick",
+        "urls": {
+          "macos": {
+            "url": "https://github.com/Chowdhury-DSP/ChowKick/releases/download/v1.2.0/ChowKick-Mac-1.2.0.dmg",
+            "filename": "ChowKick-Mac-1.2.0.dmg",
+            "sha256": "de1833ac2bfd7f9d74ba61cb64f3fb7c600de348cba6b46d9c05c8df14d158f7",
+            "hash_source": "self"
+          },
+          "windows": {
+            "url": "https://github.com/Chowdhury-DSP/ChowKick/releases/download/v1.2.0/ChowKick-Win-64bit-1.2.0.exe",
+            "filename": "ChowKick-Win-64bit-1.2.0.exe",
+            "sha256": "d136b3938111a118d64e1dfc01f6b153a8c3ee5641001aed31b42cb033616c82",
+            "hash_source": "self"
+          },
+          "linux": {
+            "url": "https://github.com/Chowdhury-DSP/ChowKick/releases/download/v1.2.0/ChowKick-Linux-x64-1.2.0.deb",
+            "filename": "ChowKick-Linux-x64-1.2.0.deb",
+            "sha256": "2c1328c65bd4af1c188f96d088d71527eccbdc5c434cafe57c8352f53969bb2f",
+            "hash_source": "self"
+          }
+        },
+        "version": "1.2.0",
+        "formats": [
+          "VST3",
+          "AU",
+          "VST",
+          "CLAP",
+          "LV2"
+        ],
+        "website": "https://chowdsp.com/products.html#kick",
+        "open_source": true,
+        "github": "https://github.com/Chowdhury-DSP/ChowKick",
+        "note": "AU is macOS-only and LV2 Linux-only. VST (VST2) is in the macOS and Windows installers but not the Linux .deb. Every installer also includes a standalone app."
       }
     ],
     "effects": [
