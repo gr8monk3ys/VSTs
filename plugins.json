@@ -455,13 +455,14 @@
         "formats": [
           "VST3",
           "AU",
+          "VST",
           "CLAP",
           "LV2"
         ],
         "website": "https://chowdsp.com/products.html#kick",
         "open_source": true,
         "github": "https://github.com/Chowdhury-DSP/ChowKick",
-        "note": "AU is macOS-only and LV2 Linux-only. Every installer also includes a standalone app."
+        "note": "AU is macOS-only and LV2 Linux-only. VST (VST2) is in the macOS and Windows installers but not the Linux .deb. Every installer also includes a standalone app."
       }
     ],
     "effects": [
