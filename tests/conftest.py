@@ -51,16 +51,24 @@ def mock_server() -> Iterator[MockServer]:
     routes: dict[str, bytes] = {}
 
     class Handler(http.server.BaseHTTPRequestHandler):
+        def do_HEAD(self) -> None:
+            self._send_headers()
+
         def do_GET(self) -> None:
+            body = self._send_headers()
+            if body is not None:
+                self.wfile.write(body)
+
+        def _send_headers(self) -> bytes | None:
             body = routes.get(self.path)
             if body is None:
                 self.send_response(404)
                 self.end_headers()
-                return
+                return None
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            return body
 
         def log_message(self, *_: object) -> None:
             pass  # silence stderr access logs during tests
