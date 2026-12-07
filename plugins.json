@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-12-03",
+    "updated": "2026-12-07",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -639,21 +639,21 @@
         "update_strategy": "github:baconpaul/airwin2rack@DAWPlugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-11-28-317df39.dmg",
-            "filename": "airwindows-consolidated-macOS-2026-11-28-317df39.dmg",
-            "sha256": "5b8ac7bc3e5508f5705ec243e3e50549a0dfbcf4f046ffe60d765f604c52ab8e",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
+            "filename": "airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
+            "sha256": "eb1564c0043bab80a73299a835c2c16f2d07b5b82be1f5c04be1d2536751e031",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-28-317df39-Windows-64bit-setup.exe",
-            "filename": "AirwindowsConsolidated-2026-11-28-317df39-Windows-64bit-setup.exe",
-            "sha256": "46f6adfb6c1b88daf30c1ef44918ebdc75a9db22b29b3220ce2cc8a540e84bc1",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
+            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
+            "sha256": "32661a20fbdc2499850c060b9007fa512687a66ff8d084890671eeb6d2f80328",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-11-28-317df39-Linux.zip",
-            "filename": "AirwindowsConsolidated-2026-11-28-317df39-Linux.zip",
-            "sha256": "a8571d0fea8f993dc5647c99120cf86486c4bc3d94517902840a0c37b3817822",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
+            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
+            "sha256": "0c139844cdae89a614e27dca6fd573a33f8c91bbc3829ad775e968530177f203",
             "hash_source": "self"
           }
         },
@@ -978,13 +978,13 @@
           "macos": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1twtHzYU0SQGwUYVCjMHmpjUS_8AiQElt",
             "filename": "Gateway-v1.0.1-mac.dmg",
-            "sha256": "94655edaf034fa33b62680e2a70c8ca8b9759270ca218a750d8d520368f3a7c4",
+            "sha256": "1d671e6df9be4dc60fbdebdee5c4824b62464cf61ec5049b43cc3ec430555114",
             "hash_source": "self"
           },
           "windows": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1MDZmrxIKPdkt7GJwW-IYlRK28Y4jjUVg",
             "filename": "Gateway-v1.0.1-win.zip",
-            "sha256": "06571761c8429a3f2b6bd3a35ebd9729eb1e1fd5015fa0ce26fe8ed37d04f9b1",
+            "sha256": "56f376601980d4c9ee78b7c57b2dba06602878a25a4e8613ba55411e0786ad63",
             "hash_source": "self"
           }
         },
@@ -1431,25 +1431,25 @@
         "update_strategy": "github:tiagolr/ripplerx",
         "urls": {
           "macos": {
-            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.19/ripplerx-macos-v1.5.19.zip",
-            "filename": "ripplerx-macos-v1.5.19.zip",
-            "sha256": "24189919de96d6e5a4b80343ab4b664dc7ad5f7f049a06336da34559e4ddddbe",
+            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.20/ripplerx-macos-v1.5.20.zip",
+            "filename": "ripplerx-macos-v1.5.20.zip",
+            "sha256": "e4c10effa1fa4ea0eec26c1a0931c2ceca9100c6fffbdc93713e8502d2b7c15a",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.19/ripplerx-win-v1.5.19.zip",
-            "filename": "ripplerx-win-v1.5.19.zip",
-            "sha256": "517c0e99f3ff37cf7b3941ed9afbece1423a0da69d70a9dd8076a473d630a50d",
+            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.20/ripplerx-win-v1.5.20.zip",
+            "filename": "ripplerx-win-v1.5.20.zip",
+            "sha256": "92c77095c8f0881a1763307cea3aae7a1ffad23a1aae800e6f51aa056998bda3",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.19/ripplerx-linux-v1.5.19.zip",
-            "filename": "ripplerx-linux-v1.5.19.zip",
-            "sha256": "3b8ab9add298d2c77a1f81b6b63e4a668a79bf7f1b67edb063165010c9bec166",
+            "url": "https://github.com/tiagolr/ripplerx/releases/download/v1.5.20/ripplerx-linux-v1.5.20.zip",
+            "filename": "ripplerx-linux-v1.5.20.zip",
+            "sha256": "e39e0296d120c3eb4a844dfa3a72b8ed8f6091c3bacdde03d1172d985e69570f",
             "hash_source": "self"
           }
         },
-        "version": "1.5.19",
+        "version": "1.5.20",
         "formats": [
           "VST3",
           "AU",
