@@ -977,18 +977,18 @@
         "urls": {
           "macos": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1twtHzYU0SQGwUYVCjMHmpjUS_8AiQElt",
-            "filename": "Gateway-v1.0.1-mac.dmg",
-            "sha256": "1d671e6df9be4dc60fbdebdee5c4824b62464cf61ec5049b43cc3ec430555114",
+            "filename": "Gateway-v1.1.1-mac.dmg",
+            "sha256": "f819314c040836c2f04d61217c4337c31b5f5367866c6c66783cadaf70e222e9",
             "hash_source": "self"
           },
           "windows": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1MDZmrxIKPdkt7GJwW-IYlRK28Y4jjUVg",
-            "filename": "Gateway-v1.0.1-win.zip",
-            "sha256": "56f376601980d4c9ee78b7c57b2dba06602878a25a4e8613ba55411e0786ad63",
+            "filename": "Gateway-v1.1.1-win.zip",
+            "sha256": "b3765060fe37f3bbe09d28c60329090e46979071ad229d16e97057693ffa286d",
             "hash_source": "self"
           }
         },
-        "version": "1.0.1",
+        "version": "1.1.1",
         "formats": [
           "VST3",
           "AU"
