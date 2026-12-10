@@ -22,6 +22,8 @@ manifest under `manual_download` with no URL.
 
 Runs on macOS, Windows and Linux with Python 3.10+ and no dependencies.
 
+Made by [Lorenzo Scaturchio](https://lscaturchio.xyz).
+
 ## Install and run
 
 ```bash
