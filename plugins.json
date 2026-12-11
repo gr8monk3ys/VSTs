@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-12-07",
+    "updated": "2026-12-10",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -1360,6 +1360,43 @@
         "open_source": true,
         "github": "https://github.com/tote-bag-labs/valentine",
         "note": "The Linux zip is an unadvertised CI build (upstream lists macOS AU/VST3 and Windows VST3); it holds VST3/Valentine.vst3 and a standalone binary, plus a build-time libValentine_SharedCode.a you can delete."
+      },
+      {
+        "name": "ChowMultiTool",
+        "description": "Several small tools in one plugin: drawable/linear-phase EQ, analog-style EQ, waveshaper, multi-output band splitter, brickwall and state-variable filters, signal generator",
+        "update_strategy": "github:Chowdhury-DSP/ChowMultiTool",
+        "urls": {
+          "macos": {
+            "url": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/download/v1.1.0/ChowMultiTool-Mac-1.1.0.dmg",
+            "filename": "ChowMultiTool-Mac-1.1.0.dmg",
+            "sha256": "d56bd047d8d833306890ebc05102f1d4da31045d1986982caf571c98cdf3f747",
+            "hash_source": "self"
+          },
+          "windows": {
+            "url": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/download/v1.1.0/ChowMultiTool-Win-64bit-1.1.0.exe",
+            "filename": "ChowMultiTool-Win-64bit-1.1.0.exe",
+            "sha256": "0ed347e15d244f2a115e0ecbfc219dbca1dd666ec371292d6a8c56f6deaaffbb",
+            "hash_source": "self"
+          },
+          "linux": {
+            "url": "https://github.com/Chowdhury-DSP/ChowMultiTool/releases/download/v1.1.0/ChowMultiTool-Linux-x64-1.1.0.deb",
+            "filename": "ChowMultiTool-Linux-x64-1.1.0.deb",
+            "sha256": "69b6718b08a1072d1f27817dace1e07a689a2b8ce7cee9bc9530b107e2343803",
+            "hash_source": "self"
+          }
+        },
+        "version": "1.1.0",
+        "formats": [
+          "VST3",
+          "AU",
+          "CLAP",
+          "AAX",
+          "LV2"
+        ],
+        "website": "https://chowdsp.com/products.html#multitool",
+        "open_source": true,
+        "github": "https://github.com/Chowdhury-DSP/ChowMultiTool",
+        "note": "The macOS and Windows installers hold VST3, CLAP and AAX (plus AU on macOS); the Linux .deb holds VST3, CLAP, LV2 and a standalone app. Upstream lists the SVF tool's parameter modulation as CLAP-only."
       }
     ],
     "instruments": [
