@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-12-10",
+    "updated": "2026-12-15",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -639,21 +639,21 @@
         "update_strategy": "github:baconpaul/airwin2rack@DAWPlugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
-            "filename": "airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
-            "sha256": "eb1564c0043bab80a73299a835c2c16f2d07b5b82be1f5c04be1d2536751e031",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-12-13-c20efdd.dmg",
+            "filename": "airwindows-consolidated-macOS-2026-12-13-c20efdd.dmg",
+            "sha256": "41a82991d637795aed65d227e104225eb9159b8b9b5e7c6b66b83cd33b1bb17f",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
-            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
-            "sha256": "32661a20fbdc2499850c060b9007fa512687a66ff8d084890671eeb6d2f80328",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-13-c20efdd-Windows-64bit-setup.exe",
+            "filename": "AirwindowsConsolidated-2026-12-13-c20efdd-Windows-64bit-setup.exe",
+            "sha256": "b5d7d21bda2a145ce196df3a761eed59b0f92577e067f4d7cf2e237fe49cd9a8",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
-            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
-            "sha256": "0c139844cdae89a614e27dca6fd573a33f8c91bbc3829ad775e968530177f203",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-13-c20efdd-Linux.zip",
+            "filename": "AirwindowsConsolidated-2026-12-13-c20efdd-Linux.zip",
+            "sha256": "6a3d307445bb05f7f91b5a9b2bd2f0b34c2688a1402fcc3e384b98e7ca127868",
             "hash_source": "self"
           }
         },
@@ -978,13 +978,13 @@
           "macos": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1twtHzYU0SQGwUYVCjMHmpjUS_8AiQElt",
             "filename": "Gateway-v1.1.1-mac.dmg",
-            "sha256": "f819314c040836c2f04d61217c4337c31b5f5367866c6c66783cadaf70e222e9",
+            "sha256": "dadcca7f231757628c8bf6d2bc17b61e3b4f0fbe9b42803414a07472e95ec468",
             "hash_source": "self"
           },
           "windows": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1MDZmrxIKPdkt7GJwW-IYlRK28Y4jjUVg",
             "filename": "Gateway-v1.1.1-win.zip",
-            "sha256": "b3765060fe37f3bbe09d28c60329090e46979071ad229d16e97057693ffa286d",
+            "sha256": "aa4018dc87eba87858dec9943890dc5661d207567f768e10677ca8e9590700de",
             "hash_source": "self"
           }
         },
@@ -1004,25 +1004,25 @@
         "update_strategy": "github:tone-3000/tone3000-plugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-macos-universal.pkg",
-            "filename": "TONE3000-v0.0.12-macos-universal.pkg",
-            "sha256": "c1f09461522076385e4060caa9bf583afb6a6ca96155acb5b52728d8a2266fa7",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-macos-universal.pkg",
+            "filename": "TONE3000-v0.0.14-macos-universal.pkg",
+            "sha256": "803cbf97d9aca03a72e710a9a0836678328a4d048c5acd7d04585ccf1ea22cf0",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-windows-x64.exe",
-            "filename": "TONE3000-v0.0.12-windows-x64.exe",
-            "sha256": "fc120f36bd4c6326ce33c17c7370250bd77bd4f787abded8bd9477bc6a24a860",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-windows-x64.exe",
+            "filename": "TONE3000-v0.0.14-windows-x64.exe",
+            "sha256": "467585ebf7cb193229846030fef5fcba07daf1355621476762b398a5a0e910ac",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-linux-x64.tar.gz",
-            "filename": "TONE3000-v0.0.12-linux-x64.tar.gz",
-            "sha256": "c45ea5d64e6eef991b14f1883a4249ed1a883253db1a9d9f0605e0540aba5fc7",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-linux-x64.tar.gz",
+            "filename": "TONE3000-v0.0.14-linux-x64.tar.gz",
+            "sha256": "a498c699f5ad49574c9edd3654f91543d3735cdee40ffb05b201b00abb0adfae",
             "hash_source": "self"
           }
         },
-        "version": "0.0.12",
+        "version": "0.0.14",
         "formats": [
           "VST3",
           "AU",
