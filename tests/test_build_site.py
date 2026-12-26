@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import html
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import build_site
 
 REPO = Path(__file__).resolve().parents[1]
 BUILDER = REPO / "scripts" / "build_site.py"
@@ -84,3 +89,10 @@ def test_build_site_renders_real_manifest(tmp_path) -> None:
     assert "Sample Libraries (SFZ)" in page
     assert "Sonatina Symphonic Orchestra" in page
     assert "sample libraries</span>" in page
+
+
+def test_search_finds_a_name_with_punctuation() -> None:
+    item = {"name": "Mel & Co", "description": 'the vendor\'s "best"', "urls": {}}
+    for render in (build_site.render_plugin_card, build_site.render_manual_card):
+        attribute = render(item).split('data-text="')[1].split('"')[0]
+        assert html.unescape(attribute) == 'mel & co the vendor\'s "best"'
