@@ -8,7 +8,7 @@ file whose hash doesn't match.
 
 Browse the catalog: https://gr8monk3ys.github.io/VSTs/
 
-The point is the pin, not the list. Vendors move files, re-upload installers
+The hashes are there because vendors move files, re-upload installers
 under the same URL, and occasionally get compromised; a plain link list can't
 tell you which of those happened. Every entry in `plugins.json` records where
 its hash came from (`hash_source: publisher` when the vendor publishes one,
