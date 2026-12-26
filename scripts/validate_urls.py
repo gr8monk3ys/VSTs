@@ -22,6 +22,7 @@ job that actually re-pins drifted URLs.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import subprocess
@@ -51,9 +52,11 @@ def check_url(name: str, platform: str, url: str) -> str | None:
             return None
         print(f"✗ {name} ({platform}): HTTP {e.code}")
         return f"{name} ({platform}): HTTP {e.code}"
-    except urllib.error.URLError as e:
-        print(f"✗ {name} ({platform}): {e.reason}")
-        return f"{name} ({platform}): {e.reason}"
+    except (OSError, http.client.HTTPException) as e:
+        # URLError is an OSError; a read timeout arrives as a bare TimeoutError.
+        reason = getattr(e, "reason", None) or e
+        print(f"✗ {name} ({platform}): {reason}")
+        return f"{name} ({platform}): {reason}"
 
 
 def pinned_urls(data: dict) -> list[tuple[str, str, str]]:
