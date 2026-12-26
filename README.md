@@ -82,7 +82,7 @@ yours. The catalog page has links and per-platform details.
 ```bash
 uv run python scripts/validate_manifest.py             # JSON + schema
 uv run ruff check && uv run ruff format --check src/ scripts/ tests/
-uv run pytest                                          # 92 tests, local mock HTTP server, no network
+uv run pytest                                          # local mock HTTP server, no network
 ```
 
 `uv run` installs the `dev` dependency group (pytest, jsonschema, ruff); with
