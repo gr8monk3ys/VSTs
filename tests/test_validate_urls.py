@@ -55,3 +55,15 @@ def test_ignores_a_dead_url_the_base_already_pins(
     monkeypatch.setattr(validate_urls, "REPO", tmp_path)
 
     assert validate_urls.main(["--changed-since", "HEAD"]) == 0
+
+
+def test_a_url_that_times_out_is_a_dead_url_not_a_crash(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # urllib raises a read timeout bare, not wrapped in URLError.
+    def slow(*_args: object, **_kwargs: object) -> None:
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(validate_urls.urllib.request, "urlopen", slow)
+    error = validate_urls.check_url("Synth", "macos", "https://example.invalid/f.dmg")
+    assert error == "Synth (macos): timed out"

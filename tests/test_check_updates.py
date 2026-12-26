@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import subprocess
@@ -831,3 +832,44 @@ def test_find_matching_asset_tie_prefers_fewest_extra_tokens() -> None:
 )
 def test_match_version_style(new: str, old: str | None, expected: str) -> None:
     assert dlp._match_version_style(new, old) == expected
+
+
+def test_check_updates_survives_a_download_that_breaks_mid_body(
+    mock_server, monkeypatch
+):
+    """A timeout, reset or short body is one plugin's failure, not the run's."""
+    url = mock_server.add("/ott.dmg", b"same")
+    plugins = [
+        {
+            "name": name,
+            "version": "1.0",
+            "update_strategy": "stable-url",
+            "urls": {
+                "macos": {"url": url, "filename": "f.dmg", "sha256": name * 64},
+            },
+        }
+        for name in ("a", "b", "c")
+    ]
+    errors = iter([TimeoutError("timed out"), http.client.IncompleteRead(b"x")])
+    real = dlp.compute_hash_for_url
+
+    def flaky(target: str) -> str:
+        error = next(errors, None)
+        if error:
+            raise error
+        return real(target)
+
+    monkeypatch.setattr(dlp, "compute_hash_for_url", flaky)
+    report = dlp.check_updates({"plugins": {"effects": plugins}})
+    assert [f["name"] for f in report["failures"]] == ["a", "b"]
+    assert [u["name"] for u in report["updates"]] == ["c"]
+
+
+def test_weekly_workflow_fails_when_the_update_check_crashes():
+    """Without pipefail, `check | tee` hides a crash as "No drift detected."."""
+    workflow = SCRIPT.parents[1] / ".github" / "workflows" / "update-manifest.yml"
+    step = workflow.read_text(encoding="utf-8").split("- name: Detect and apply")[1]
+    step = step.split("- name:")[0]
+    assert "| tee" in step
+    # GitHub adds `-o pipefail` only when the step names its shell.
+    assert "shell: bash" in step

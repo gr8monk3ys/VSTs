@@ -229,3 +229,41 @@ def test_main_survives_cp1252_stdout_and_prints_skip_note(
     out = raw.getvalue().decode("cp1252")
     assert "FakeSynth - not available for windows" in out
     assert "Windows build is behind a form" in out
+
+
+def test_dir_option_expands_a_tilde(monkeypatch, tmp_path, fixtures_dir, capsys):
+    """PowerShell and `--dir=~/x` hand the tilde over unexpanded."""
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    manifest = fixtures_dir / "plugins-with-hashes.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        # The fixture's one download is for macOS, so a Mac would try to check it.
+        [
+            "dlp",
+            "--verify",
+            "--platform",
+            "linux",
+            "--dir=~/Plugins",
+            "--plugins-json",
+            str(manifest),
+        ],
+    )
+    with pytest.raises(SystemExit) as exit_info:
+        dlp.main()
+    assert exit_info.value.code == 0
+    assert f"Download directory: {tmp_path / 'Plugins'}" in capsys.readouterr().out
+
+
+def test_unreachable_remote_manifest_is_reported(monkeypatch, capsys):
+    def slow(*_args, **_kwargs):
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(dlp, "find_local_manifest", lambda: None)
+    monkeypatch.setattr(dlp, "fetch_remote_manifest", slow)
+    monkeypatch.setattr(sys, "argv", ["dlp", "--list"])
+    with pytest.raises(SystemExit) as exit_info:
+        dlp.main()
+    assert exit_info.value.code == 1
+    assert "could not fetch remote manifest: timed out" in capsys.readouterr().out

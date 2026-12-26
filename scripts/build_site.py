@@ -144,7 +144,9 @@ def render_plugin_card(plugin: dict) -> str:
         badges.append('<span class="badge oss">open source</span>')
 
     meta = f'<div class="meta">v{esc(version)}</div>' if version else ""
-    search_text = esc(f"{name} {desc}".lower())
+    search_text = esc(
+        f"{plugin.get('name', 'Unknown')} {plugin.get('description', '')}".lower()
+    )
 
     return (
         f'<article class="card" data-text="{search_text}">'
@@ -163,7 +165,9 @@ def render_manual_card(item: dict) -> str:
         f'<span class="badge">{PLATFORM_LABELS.get(p, esc(p))}</span>'
         for p in item.get("platforms", [])
     )
-    search_text = esc(f"{name} {desc}".lower())
+    search_text = esc(
+        f"{item.get('name', 'Unknown')} {item.get('description', '')}".lower()
+    )
     return (
         f'<article class="card" data-text="{search_text}">'
         f'<h3><a href="{website}" rel="noopener">{name}</a></h3>'

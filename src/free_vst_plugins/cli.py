@@ -658,7 +658,7 @@ def check_updates(plugins_data: dict, api_base: str = "https://api.github.com") 
             if parsed[0] == "stable-url":
                 try:
                     drift_result = detect_drift_for_stable_url(plugin)
-                except (urllib.error.HTTPError, urllib.error.URLError, ValueError) as e:
+                except (OSError, http.client.HTTPException, ValueError) as e:
                     report["failures"].append(
                         {
                             "name": name,
@@ -720,8 +720,8 @@ def check_updates(plugins_data: dict, api_base: str = "https://api.github.com") 
                 else:
                     raise RuntimeError(f"unknown strategy kind: {parsed[0]}")
             except (
-                urllib.error.HTTPError,
-                urllib.error.URLError,
+                OSError,
+                http.client.HTTPException,
                 ValueError,
                 RuntimeError,
             ) as e:
@@ -1374,7 +1374,9 @@ Examples:
     plat = args.platform or get_platform()
 
     # Determine download directory
-    download_dir = Path(args.dir) if args.dir else get_default_download_dir()
+    download_dir = (
+        Path(args.dir).expanduser() if args.dir else get_default_download_dir()
+    )
 
     # Load plugins data: explicit flag > repo checkout > canonical remote manifest.
     plugins_json = (
@@ -1391,7 +1393,7 @@ Examples:
         print(f"  Using remote manifest: {C.CYAN}{DEFAULT_MANIFEST_URL}{C.NC}")
         try:
             plugins_data = fetch_remote_manifest()
-        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        except (OSError, http.client.HTTPException, ValueError) as e:
             print(f"{C.RED}Error: could not fetch remote manifest: {e}{C.NC}")
             sys.exit(1)
     elif not plugins_json.exists():

@@ -32,6 +32,9 @@ jobs:
         id: drift
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # Naming the shell turns on pipefail, so a crashed check fails the run
+        # instead of reading as "No drift detected."
+        shell: bash
         run: |
           python scripts/download-plugins.py --check-updates --apply | tee drift-report.txt
           if git diff --quiet plugins.json; then
