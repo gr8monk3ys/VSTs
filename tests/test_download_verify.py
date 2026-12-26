@@ -239,7 +239,16 @@ def test_dir_option_expands_a_tilde(monkeypatch, tmp_path, fixtures_dir, capsys)
     monkeypatch.setattr(
         sys,
         "argv",
-        ["dlp", "--verify", "--dir=~/Plugins", "--plugins-json", str(manifest)],
+        # The fixture's one download is for macOS, so a Mac would try to check it.
+        [
+            "dlp",
+            "--verify",
+            "--platform",
+            "linux",
+            "--dir=~/Plugins",
+            "--plugins-json",
+            str(manifest),
+        ],
     )
     with pytest.raises(SystemExit) as exit_info:
         dlp.main()
