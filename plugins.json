@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-12-10",
+    "updated": "2026-12-28",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -265,25 +265,25 @@
         "update_strategy": "github:surge-synthesizer/OB-Xf",
         "urls": {
           "macos": {
-            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-macOS-v1.0.3.dmg",
-            "filename": "ob-xf-macOS-v1.0.3.dmg",
-            "sha256": "e6f52f453c476dfafbd3225b80c5c3ec341ec20be5748c6f70c01cef14e7e7a8",
+            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-macOS-v1.1.2.dmg",
+            "filename": "ob-xf-macOS-v1.1.2.dmg",
+            "sha256": "44382082c240203baaff312a57453994a71106b5779036733619e38a1f6b95e0",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Windows-v1.0.3.zip",
-            "filename": "ob-xf-Windows-v1.0.3.zip",
-            "sha256": "149fda0649daf8a3aa0851801f92515f0dbf6203acf33c0edc7d3c445e80b1e7",
+            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-Windows-v1.1.2.zip",
+            "filename": "ob-xf-Windows-v1.1.2.zip",
+            "sha256": "c9a25b20f515b582e659555698ffb16cdbec06715bc928ec7f3c99f5e1ea5f54",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.0.3/ob-xf-Linux-v1.0.3.zip",
-            "filename": "ob-xf-Linux-v1.0.3.zip",
-            "sha256": "72b60c83cf6426337031df744c34a047104a9d95f1feaf6cd048ecfa39f74c96",
+            "url": "https://github.com/surge-synthesizer/OB-Xf/releases/download/v1.1.2/ob-xf-Linux-v1.1.2.zip",
+            "filename": "ob-xf-Linux-v1.1.2.zip",
+            "sha256": "515043e4f125eb7587a48e7bcc484ec714a9472d22c081ae3783d0426b12ac41",
             "hash_source": "self"
           }
         },
-        "version": "1.0.3",
+        "version": "1.1.2",
         "formats": [
           "VST3",
           "AU",
@@ -639,21 +639,21 @@
         "update_strategy": "github:baconpaul/airwin2rack@DAWPlugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
-            "filename": "airwindows-consolidated-macOS-2026-12-06-d5f0b93.dmg",
-            "sha256": "eb1564c0043bab80a73299a835c2c16f2d07b5b82be1f5c04be1d2536751e031",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/airwindows-consolidated-macOS-2026-12-23-3117e4a.dmg",
+            "filename": "airwindows-consolidated-macOS-2026-12-23-3117e4a.dmg",
+            "sha256": "3f879f88d050b8fc7dc1353d87932053352253698acc5b3a3a5403be3b9be3e6",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
-            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Windows-64bit-setup.exe",
-            "sha256": "32661a20fbdc2499850c060b9007fa512687a66ff8d084890671eeb6d2f80328",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-23-3117e4a-Windows-64bit-setup.exe",
+            "filename": "AirwindowsConsolidated-2026-12-23-3117e4a-Windows-64bit-setup.exe",
+            "sha256": "b5521a9d6878888b2c801b456d934a6cb66363959251473ad27ab98bf6d156a4",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
-            "filename": "AirwindowsConsolidated-2026-12-06-d5f0b93-Linux.zip",
-            "sha256": "0c139844cdae89a614e27dca6fd573a33f8c91bbc3829ad775e968530177f203",
+            "url": "https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-2026-12-23-3117e4a-Linux.zip",
+            "filename": "AirwindowsConsolidated-2026-12-23-3117e4a-Linux.zip",
+            "sha256": "3e85a153864a1e519e1206eb12ba454e02acb66fa26769f4cf8e542bbd99e187",
             "hash_source": "self"
           }
         },
@@ -977,18 +977,18 @@
         "urls": {
           "macos": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1twtHzYU0SQGwUYVCjMHmpjUS_8AiQElt",
-            "filename": "Gateway-v1.1.1-mac.dmg",
-            "sha256": "f819314c040836c2f04d61217c4337c31b5f5367866c6c66783cadaf70e222e9",
+            "filename": "Gateway-v1.1.2-mac.dmg",
+            "sha256": "dadcca7f231757628c8bf6d2bc17b61e3b4f0fbe9b42803414a07472e95ec468",
             "hash_source": "self"
           },
           "windows": {
             "url": "https://drive.usercontent.google.com/download?export=download&confirm=t&id=1MDZmrxIKPdkt7GJwW-IYlRK28Y4jjUVg",
-            "filename": "Gateway-v1.1.1-win.zip",
-            "sha256": "b3765060fe37f3bbe09d28c60329090e46979071ad229d16e97057693ffa286d",
+            "filename": "Gateway-v1.1.2-win.zip",
+            "sha256": "aa4018dc87eba87858dec9943890dc5661d207567f768e10677ca8e9590700de",
             "hash_source": "self"
           }
         },
-        "version": "1.1.1",
+        "version": "1.1.2",
         "formats": [
           "VST3",
           "AU"
@@ -1004,25 +1004,25 @@
         "update_strategy": "github:tone-3000/tone3000-plugin",
         "urls": {
           "macos": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-macos-universal.pkg",
-            "filename": "TONE3000-v0.0.12-macos-universal.pkg",
-            "sha256": "c1f09461522076385e4060caa9bf583afb6a6ca96155acb5b52728d8a2266fa7",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-macos-universal.pkg",
+            "filename": "TONE3000-v0.0.14-macos-universal.pkg",
+            "sha256": "803cbf97d9aca03a72e710a9a0836678328a4d048c5acd7d04585ccf1ea22cf0",
             "hash_source": "self"
           },
           "windows": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-windows-x64.exe",
-            "filename": "TONE3000-v0.0.12-windows-x64.exe",
-            "sha256": "fc120f36bd4c6326ce33c17c7370250bd77bd4f787abded8bd9477bc6a24a860",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-windows-x64.exe",
+            "filename": "TONE3000-v0.0.14-windows-x64.exe",
+            "sha256": "467585ebf7cb193229846030fef5fcba07daf1355621476762b398a5a0e910ac",
             "hash_source": "self"
           },
           "linux": {
-            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.12/TONE3000-v0.0.12-linux-x64.tar.gz",
-            "filename": "TONE3000-v0.0.12-linux-x64.tar.gz",
-            "sha256": "c45ea5d64e6eef991b14f1883a4249ed1a883253db1a9d9f0605e0540aba5fc7",
+            "url": "https://github.com/tone-3000/tone3000-plugin/releases/download/v0.0.14/TONE3000-v0.0.14-linux-x64.tar.gz",
+            "filename": "TONE3000-v0.0.14-linux-x64.tar.gz",
+            "sha256": "a498c699f5ad49574c9edd3654f91543d3735cdee40ffb05b201b00abb0adfae",
             "hash_source": "self"
           }
         },
-        "version": "0.0.12",
+        "version": "0.0.14",
         "formats": [
           "VST3",
           "AU",
