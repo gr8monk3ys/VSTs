@@ -1,111 +1,141 @@
 # Free VST Plugins
 
-A manifest of 49 free, legally redistributable VST plugins (13 synths, 29
-effects, 5 instruments, 2 bundles) and 13 free SFZ sample-library downloads
-(orchestra, solo strings and winds, saxes, accordion, piano, Mellotron), each
-pinned to a download URL and a SHA-256 hash, plus a downloader that refuses any
-file whose hash doesn't match.
+49 free plugins and 13 sample libraries for macOS, Windows and Linux, downloaded
+from their makers with one command. If a file is not the one on record, it is
+refused.
 
-Browse the catalog: https://gr8monk3ys.github.io/VSTs/
+[**Browse the catalog**](https://gr8monk3ys.github.io/VSTs/)
 
-The hashes are there because vendors move files, re-upload installers
-under the same URL, and occasionally get compromised; a plain link list can't
-tell you which of those happened. Every entry in `plugins.json` records where
-its hash came from (`hash_source: publisher` when the vendor publishes one,
-`self` when it was computed at pin time, trust-on-first-use), and the
-downloader re-hashes cached files too, so a file that changed on disk is
-deleted rather than installed. A weekly workflow checks upstream releases and
-opens a PR when a URL or hash drifts; that diff is the moment a new binary
-gets trusted. 18 more plugins and libraries that sit behind account walls or
-download gates (or, for VCSL, have no release archive) are listed in the
-manifest under `manual_download` with no URL.
+[![The catalog page: 49 plugins, 13 sample libraries, all hash-verified, with a filter box and cards for Surge XT, Dexed and OB-Xd](docs/catalog.webp)](https://gr8monk3ys.github.io/VSTs/)
 
-Runs on macOS, Windows and Linux with Python 3.10+ and no dependencies.
-
-Made by [Lorenzo Scaturchio](https://lscaturchio.xyz).
-
-## Install and run
+## Quick start
 
 ```bash
 pipx install git+https://github.com/gr8monk3ys/VSTs.git
-free-vst-plugins --list          # fetches the latest manifest from this repo
-free-vst-plugins --synths        # downloads to ~/Downloads/VST-Plugins
+
+free-vst-plugins --list             # what there is for your system
+free-vst-plugins --synths           # 13 synths, to ~/Downloads/VST-Plugins
+free-vst-plugins --only surge --only dexed
 ```
 
-Or from a checkout, no install:
+Python 3.10 or newer, no dependencies. It downloads installers and never runs
+them. Open each `.dmg`, `.pkg`, `.exe` or `.msi` yourself, or unpack the archives
+into `~/.vst3/` on Linux, then rescan in your DAW.
+
+A plain `free-vst-plugins` gets every plugin, about 2.7 GB. Sample libraries are
+opt-in with `--samples`, about 2.9 GB more.
+
+## Why there is a hash on everything
+
+Vendors move files, upload a new installer under the same address, and now and
+then get broken into. A list of links cannot tell you which of those happened. So
+[`plugins.json`](plugins.json) pins every download to a SHA-256, and nothing keeps
+its real filename until the hash matches.
+
+![Verifying a folder in which the Surge XT installer was swapped for another file: HASH MISMATCH, 1 file checked, 1 mismatch](docs/hash-mismatch.png)
+
+Here the Surge XT installer on disk was swapped for a line of text. `--verify`
+re-hashes what you already have and downloads nothing. A normal run does the same
+to cached files, and deletes a bad one before fetching it again.
+
+Every Monday a workflow looks for new releases and opens a pull request when an
+address or a hash changes. That diff is the moment a new binary gets trusted.
+
+**What the hash does not prove.** All 169 were computed here when the download was
+pinned; none came from a vendor. They tell you the file has not changed
+since. They do not tell you it was clean that day.
+
+## What is in it
+
+| Kind | Names |
+|---|---|
+| **Synths** | Surge XT, Dexed, OB-Xd, OB-Xf, Helm, TAL-NoiseMaker, Tyrell N6, Zebralette, Vaporizer2, Podolski, Triple Cheese, JC-303, ChowKick |
+| **Effects** | Valhalla Supermassive, Valhalla FreqEcho, OTT, Dragonfly Reverb, BYOD, TDR Nova, Airwindows Consolidated, TAL-Vocoder, CHOW Tape Model, ChowMatrix, ChowPhaser, TAL-Chorus-LX, TAL-Reverb-4, Protoverb, PaulXStretch, Neural Amp Modeler, Gateway (NAM), TONE3000, Youlean Loudness Meter 2, Voxengo SPAN, Graillon 3 Free, TDR Kotelnikov, TDR Molotok, TAL-Dub-X, GATE-12, TIME-12, REEV-R, Valentine, ChowMultiTool |
+| **Instruments** | Sitala, sfizz, RipplerX, SocaLabs Organ, SocaLabs Piano |
+| **Bundles** | MeldaProduction MFreeFXBundle, Cardinal |
+| **Sample libraries** | Virtual Playing Orchestra 3 (wave files, standard scripts, performance scripts), Sonatina Symphonic Orchestra 4.0, Karoryfer x bigcat Cello, Karoryfer Bear Sax, Karoryfer Weresax, Karoryfer War Tuba, MTG Solo Saxophones, Ixox Flute, FreePats Button Accordion HN, FreePats Upright Piano KW, Plogue sforzatron |
+
+Of the 49 plugins, all are on macOS, 46 on Windows and 35 on Linux. Another 18,
+Vital and Spitfire LABS among them, sit behind an account or a download gate, or
+have no release to pin. The manifest names them and gives no address.
+
+<details>
+<summary>Using the sample libraries</summary>
+
+Each one is a plain `.zip` or `.7z`, the same for every platform. Unpack it and
+load its `.sfz` files in an SFZ player such as [sfizz](https://sfz.tools/sfizz/).
+The three Virtual Playing Orchestra archives go into one folder: the wave files
+plus either set of scripts.
+
+Licences vary: CC0, CC-BY 4.0, CC Sampling Plus, a mix of CC licences for VPO, and
+Taijiguy's freeware Mellotron tapes. Each entry's `license` field says which, and
+what credit it asks for.
+
+</details>
+
+<details>
+<summary>All the options, and running from a checkout</summary>
 
 ```bash
 git clone https://github.com/gr8monk3ys/VSTs.git
 cd VSTs
 python3 scripts/download-plugins.py --list
-python3 scripts/download-plugins.py               # every plugin (~2.7 GB), no sample libraries
-python3 scripts/download-plugins.py --samples     # SFZ sample libraries only (~2.9 GB)
+python3 scripts/download-plugins.py               # every plugin, no sample libraries
+python3 scripts/download-plugins.py --samples     # sample libraries only
 python3 scripts/download-plugins.py --effects --dir ~/Music/Plugins
-python3 scripts/download-plugins.py --only surge --only dexed
-python3 scripts/download-plugins.py --verify      # re-hash what's on disk, no downloads
+python3 scripts/download-plugins.py --verify      # exits 1 on a mismatch
 python3 scripts/download-plugins.py --platform windows
 ```
 
+`--instruments` and `--bundles` work like `--synths`. `--samples` can go next to
+any of them, and `--only NAME` reaches a sample library by name.
+
 `scripts/download-plugins.sh` and `scripts/download-plugins.ps1` wrap the same
-script for macOS and Windows shells.
+script for macOS and Windows shells. On Windows the files land in
+`%USERPROFILE%\Downloads\VST-Plugins\`.
 
-Installers land in `~/Downloads/VST-Plugins/` (`%USERPROFILE%\Downloads\VST-Plugins\`
-on Windows). Run each `.dmg`/`.pkg`/`.exe`/`.msi`, or unpack archives into
-`~/.vst3/` on Linux, then rescan plugins in your DAW.
+Installed with `pipx`, the command fetches the latest manifest from this repo. In
+a checkout it uses the one on disk.
 
-Sample libraries are opt-in because they are large: a plain run skips them,
-`--samples` adds them (on its own or next to other category flags), and
-`--only NAME` reaches them by name. Each one is a plain `.zip`/`.7z` that is
-the same for every platform; unpack it and load its `.sfz` files in an SFZ
-player such as [sfizz](https://sfz.tools/sfizz/). The three Virtual Playing
-Orchestra archives go into one folder (wave files plus either script set).
+</details>
 
-## What's in the manifest
+<details>
+<summary>Adding a plugin, and other maintenance</summary>
 
-| Category | Plugins |
-|---|---|
-| Synths | Surge XT, Dexed, OB-Xd, OB-Xf, Helm, TAL-NoiseMaker, Tyrell N6, Zebralette, Vaporizer2, Podolski, Triple Cheese, JC-303, ChowKick |
-| Effects | Valhalla Supermassive, Valhalla FreqEcho, OTT, Dragonfly Reverb, BYOD, TDR Nova, Airwindows Consolidated, TAL-Vocoder, CHOW Tape Model, ChowMatrix, ChowPhaser, TAL-Chorus-LX, TAL-Reverb-4, Protoverb, PaulXStretch, Neural Amp Modeler, Gateway (NAM), TONE3000, Youlean Loudness Meter 2, Voxengo SPAN, Graillon 3 Free, TDR Kotelnikov, TDR Molotok, TAL-Dub-X, GATE-12, TIME-12, REEV-R, Valentine, ChowMultiTool |
-| Instruments | Sitala, sfizz, RipplerX, SocaLabs Organ, SocaLabs Piano |
-| Bundles | MeldaProduction MFreeFXBundle, Cardinal |
-| Sample libraries (`--samples`) | Virtual Playing Orchestra 3 (wave files, standard scripts, performance scripts), Sonatina Symphonic Orchestra 4.0, Karoryfer x bigcat Cello, Karoryfer Bear Sax, Karoryfer Weresax, Karoryfer War Tuba, MTG Solo Saxophones, Ixox Flute, FreePats Button Accordion HN, FreePats Upright Piano KW, Plogue sforzatron |
-
-Sample-library licences vary (CC0, CC-BY 4.0, CC Sampling Plus, a VPO mix of
-CC licences, Taijiguy's freeware Mellotron tapes); each entry's `license`
-field says which, and what credit it asks for.
-
-Not every plugin ships for every platform; `--list` shows what's available for
-yours. The catalog page has links and per-platform details.
-
-## Maintaining the manifest
+Add an entry to `plugins.json` with an address for each platform it ships on, pin
+the hashes, then run the checks:
 
 ```bash
-uv run python scripts/validate_manifest.py             # JSON + schema
-uv run ruff check && uv run ruff format --check src/ scripts/ tests/
-uv run pytest                                          # local mock HTTP server, no network
+python3 scripts/download-plugins.py --compute-hashes --in-place
+make check
 ```
 
-`uv run` installs the `dev` dependency group (pytest, jsonschema, ruff); with
-plain pip, `pip install ruff pytest jsonschema` and drop the `uv run` prefix.
+`make check` runs what CI runs: the manifest schema, ruff, and pytest against a
+local mock server. It needs `uv` and downloads no plugins.
 
-The schema enforces what the downloader also checks at run time: every
-download URL (and `website`/`github` link) is `https://`, every `filename` is a
-plain name that cannot leave the download folder, and every entry carries a
-`sha256`. The downloader refuses redirects off HTTPS, writes each download to
-a `.part` file that is renamed only after its hash matches, and extracts only
-the zips it verified in that run.
+`--check-updates` reports upstream drift for entries with an `update_strategy`:
+GitHub releases, u-he, or a stable address whose content is hashed again.
+`--apply` writes the new pins back.
 
-Adding a plugin: add an entry to `plugins.json` with URLs for each platform it
-ships on, then `python3 scripts/download-plugins.py --compute-hashes --in-place`
-to pin the hashes, and run the checks above. `--check-updates` reports upstream
-drift for entries with an `update_strategy` (GitHub releases, u-he, or a stable
-URL whose content is re-hashed); `--apply` writes the new pins back.
+The schema and the downloader enforce the same rules. Every address is `https://`,
+every filename is a plain name that cannot leave the download folder, and every
+entry has a `sha256`. The downloader also refuses a redirect off HTTPS, writes to
+a `.part` file that is renamed only after its hash matches, and extracts only the
+zips it verified in that run.
 
-Layout: `plugins.json` (the manifest), `schemas/plugins.schema.json`,
-`src/free_vst_plugins/cli.py` (the downloader), `scripts/build_site.py`
-(generates the catalog page), `scripts/validate_urls.py` (CI reachability check).
+| Path | What it is |
+|---|---|
+| `plugins.json` | the manifest |
+| `schemas/plugins.schema.json` | its schema |
+| `src/free_vst_plugins/cli.py` | the downloader |
+| `scripts/build_site.py` | builds the catalog page |
+| `scripts/validate_urls.py` | checks in CI that every address answers |
 
-## License
+</details>
 
-MIT for this repo. Each plugin keeps its own license; nothing is hosted here,
-every download comes from the vendor.
+## Licence
+
+[MIT](LICENSE) for this repo. Each plugin keeps its own licence. Nothing is hosted
+here; every download comes from its maker.
+
+Made by [Lorenzo Scaturchio](https://lscaturchio.xyz).
