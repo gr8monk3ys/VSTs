@@ -1,6 +1,6 @@
 # Free VST Plugins
 
-49 free plugins and 13 sample libraries for macOS, Windows and Linux, downloaded
+50 free plugins and 13 sample libraries for macOS, Windows and Linux, downloaded
 from their makers with one command. If a file is not the one on record, it is
 refused.
 
@@ -50,12 +50,12 @@ since. They do not tell you it was clean that day.
 | Kind | Names |
 |---|---|
 | **Synths** | Surge XT, Dexed, OB-Xd, OB-Xf, Helm, TAL-NoiseMaker, Tyrell N6, Zebralette, Vaporizer2, Podolski, Triple Cheese, JC-303, ChowKick |
-| **Effects** | Valhalla Supermassive, Valhalla FreqEcho, OTT, Dragonfly Reverb, BYOD, TDR Nova, Airwindows Consolidated, TAL-Vocoder, CHOW Tape Model, ChowMatrix, ChowPhaser, TAL-Chorus-LX, TAL-Reverb-4, Protoverb, PaulXStretch, Neural Amp Modeler, Gateway (NAM), TONE3000, Youlean Loudness Meter 2, Voxengo SPAN, Graillon 3 Free, TDR Kotelnikov, TDR Molotok, TAL-Dub-X, GATE-12, TIME-12, REEV-R, Valentine, ChowMultiTool |
+| **Effects** | Valhalla Supermassive, Valhalla FreqEcho, OTT, Dragonfly Reverb, BYOD, TDR Nova, Airwindows Consolidated, TAL-Vocoder, CHOW Tape Model, ChowMatrix, ChowPhaser, TAL-Chorus-LX, TAL-Reverb-4, Protoverb, PaulXStretch, Neural Amp Modeler, Gateway (NAM), TONE3000, Youlean Loudness Meter 2, Voxengo SPAN, Graillon 3 Free, TDR Kotelnikov, TDR Molotok, TAL-Dub-X, GATE-12, TIME-12, REEV-R, Valentine, ChowMultiTool, ChromaWidener |
 | **Instruments** | Sitala, sfizz, RipplerX, SocaLabs Organ, SocaLabs Piano |
 | **Bundles** | MeldaProduction MFreeFXBundle, Cardinal |
 | **Sample libraries** | Virtual Playing Orchestra 3 (wave files, standard scripts, performance scripts), Sonatina Symphonic Orchestra 4.0, Karoryfer x bigcat Cello, Karoryfer Bear Sax, Karoryfer Weresax, Karoryfer War Tuba, MTG Solo Saxophones, Ixox Flute, FreePats Button Accordion HN, FreePats Upright Piano KW, Plogue sforzatron |
 
-Of the 49 plugins, all are on macOS, 46 on Windows and 35 on Linux. Another 18,
+Of the 50 plugins, all are on macOS, 47 on Windows and 35 on Linux. Another 18,
 Vital and Spitfire LABS among them, sit behind an account or a download gate, or
 have no release to pin. The manifest names them and gives no address.
 

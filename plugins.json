@@ -3,7 +3,7 @@
     "name": "Free VST Plugins",
     "version": "2.0.0",
     "description": "Curated collection of high-quality free VST plugins for macOS, Windows, and Linux",
-    "updated": "2026-12-28",
+    "updated": "2027-01-01",
     "author": "gr8monk3ys",
     "license": "MIT",
     "platforms": [
@@ -1397,6 +1397,33 @@
         "open_source": true,
         "github": "https://github.com/Chowdhury-DSP/ChowMultiTool",
         "note": "The macOS and Windows installers hold VST3, CLAP and AAX (plus AU on macOS); the Linux .deb holds VST3, CLAP, LV2 and a standalone app. Upstream lists the SVF tool's parameter modulation as CLAP-only."
+      },
+      {
+        "name": "ChromaWidener",
+        "description": "Comb-free allpass stereo widener, binaural depth early reflections, side air silk, and 48 dB/oct mono-safe sub anchor",
+        "update_strategy": "github:haidood/chroma-release",
+        "urls": {
+          "macos": {
+            "url": "https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaWidener_macOS_Free_Universal.zip",
+            "filename": "ChromaWidener_macOS_Free_Universal.zip",
+            "sha256": "6a4a53da91035dd4695fa4f81c0e07909d9f0ddd18e07db5b58f12f8543f6012",
+            "hash_source": "self"
+          },
+          "windows": {
+            "url": "https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaWidener.vst3",
+            "filename": "ChromaWidener.vst3",
+            "sha256": "992a5696ce5795bb4fbec6786ab05491fd9acbbcb0c5369345d61b6b2bac2f47",
+            "hash_source": "self"
+          }
+        },
+        "version": "2026.12.26",
+        "formats": [
+          "VST3",
+          "AU"
+        ],
+        "website": "https://chromaaudiosuite.com/free-vst-plugins/",
+        "open_source": false,
+        "note": "Freeware for personal and commercial use with zero signup; unmodified binaries redistributable under Freeware License (https://chromaaudiosuite.com/terms/ and https://github.com/haidood/chroma-release/blob/main/FREEWARE_LICENSE.md). macOS zip holds Universal Apple Silicon and Intel AU (.component) and VST3 bundles; Windows download is a standalone 64-bit VST3 binary."
       }
     ],
     "instruments": [
